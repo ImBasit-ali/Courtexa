@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -----------------------------------------------------------------------
+   Base Styles
+   ----------------------------------------------------------------------- */
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #0a0a0a;
+    color: #fafafa;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+
+  ::selection {
+    background-color: rgba(99, 102, 241, 0.3);
+    color: #fafafa;
+  }
+}
+
+/* -----------------------------------------------------------------------
+   Component Styles
+   ----------------------------------------------------------------------- */
+
+@layer components {
+  .container-main {
+    @apply w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           px-6 py-3 rounded-lg
+           bg-accent text-white font-medium
+           transition-all duration-200
+           hover:bg-accent-hover hover:shadow-lg hover:shadow-accent/20
+           active:scale-[0.97]
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           px-4 py-2 rounded-lg
+           bg-surface border border-border text-neutral-300 font-medium text-sm
+           transition-all duration-200
+           hover:bg-surface-hover hover:border-border-light hover:text-white
+           active:scale-[0.97];
+  }
+
+  .btn-download {
+    @apply inline-flex items-center justify-center gap-1.5
+           px-4 py-2 rounded-lg
+           bg-accent text-white font-medium text-sm
+           transition-all duration-200
+           hover:bg-accent-hover
+           active:scale-[0.97]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .card {
+    @apply bg-surface border border-border rounded-xl
+           transition-all duration-200;
+  }
+
+  .card-hover {
+    @apply card hover:border-border-light hover:shadow-lg hover:shadow-black/20;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3.5 rounded-lg
+           bg-surface-light border border-border
+           text-white placeholder-neutral-500
+           transition-all duration-200
+           focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30
+           text-base;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full
+           text-xs font-medium;
+  }
+
+  .badge-video {
+    @apply badge bg-blue-500/10 text-blue-400 border border-blue-500/20;
+  }
+
+  .badge-audio {
+    @apply badge bg-emerald-500/10 text-emerald-400 border border-emerald-500/20;
+  }
+
+  .platform-badge {
+    @apply badge border;
+  }
+
+  .platform-youtube {
+    @apply platform-badge bg-red-500/10 text-red-400 border-red-500/20;
+  }
+
+  .platform-facebook {
+    @apply platform-badge bg-blue-600/10 text-blue-400 border-blue-600/20;
+  }
+
+  .platform-instagram {
+    @apply platform-badge bg-pink-500/10 text-pink-400 border-pink-500/20;
+  }
+
+  .platform-tiktok {
+    @apply platform-badge bg-neutral-400/10 text-neutral-300 border-neutral-400/20;
+  }
+}
+
+/* -----------------------------------------------------------------------
+   Utility styles
+   ----------------------------------------------------------------------- */
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      #141414 25%,
+      #1f1f1f 50%,
+      #141414 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+}
